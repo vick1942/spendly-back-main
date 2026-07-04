@@ -1,0 +1,16 @@
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.env
+.DS_Store
+.claude/plans/
+.pytest_cache/
+
+# Databases
+*.db
+
+# Stray / local-only files
+file.txt
+test.md
+mcp.json
