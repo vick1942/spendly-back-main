@@ -7,42 +7,68 @@
 
 {% block content %}
 <div class="analytics-page">
-  <div class="cs-bg-blob cs-blob-tl"></div>
-  <div class="cs-bg-blob cs-blob-br"></div>
+  <div class="analytics-inner">
 
-  <div class="cs-card">
-    <div class="cs-corner cs-corner-tr"></div>
-    <div class="cs-corner cs-corner-bl"></div>
+    <header class="analytics-header">
+      <h1 class="analytics-title">Analytics</h1>
+      <p class="analytics-subtitle">Where your money goes — all time.</p>
+    </header>
 
-    <div class="cs-icon-wrap">
-      <div class="cs-icon-glow"></div>
-      <div class="cs-icon-box">
-        <svg class="cs-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
-            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
+    {% if categories %}
+    <!-- Summary stats -->
+    <div class="analytics-stats">
+      <div class="an-stat-card">
+        <span class="an-stat-label">Total Spent</span>
+        <span class="an-stat-value">₹{{ stats.total }}</span>
+      </div>
+      <div class="an-stat-card">
+        <span class="an-stat-label">Transactions</span>
+        <span class="an-stat-value">{{ stats.count }}</span>
+      </div>
+      <div class="an-stat-card">
+        <span class="an-stat-label">Top Category</span>
+        <span class="an-stat-value">{{ stats.top_category }}</span>
       </div>
     </div>
 
-    <div class="cs-badge">
-      <span>Coming Soon</span>
+    <!-- Chart + legend -->
+    <div class="analytics-grid">
+      <div class="an-card an-chart-card">
+        <h2 class="an-section-title">Spending by Category</h2>
+        <div class="an-chart-wrap">
+          <canvas id="category-chart" width="320" height="320"
+                  role="img" aria-label="Doughnut chart of spending by category"></canvas>
+        </div>
+      </div>
+
+      <div class="an-card an-legend-card">
+        <h2 class="an-section-title">Breakdown</h2>
+        <ul class="an-legend">
+          {% for cat in categories %}
+          <li class="an-legend-item">
+            <span class="an-legend-swatch cat-swatch--{{ cat.name | lower }}"></span>
+            <span class="an-legend-name">{{ cat.name }}</span>
+            <span class="an-legend-pct">{{ cat.percent }}%</span>
+            <span class="an-legend-amount">₹{{ cat.amount }}</span>
+          </li>
+          {% endfor %}
+        </ul>
+      </div>
     </div>
 
-    <h2 class="cs-title">Advanced Analytics</h2>
+    <!-- Chart data for main.js (Canvas 2D, no libraries) -->
+    <script type="application/json" id="chart-data">{{ categories | tojson }}</script>
 
-    <p class="cs-desc">
-      We're working on powerful insights and visualisations to help you
-      understand your spending patterns better.
-    </p>
-
-    <div class="cs-dots">
-      <div class="cs-dot" style="animation-delay: 0s"></div>
-      <div class="cs-dot" style="animation-delay: 0.2s"></div>
-      <div class="cs-dot" style="animation-delay: 0.4s"></div>
+    {% else %}
+    <!-- Empty state -->
+    <div class="an-empty">
+      <div class="an-empty-icon">◔</div>
+      <h2 class="an-empty-title">No spending data yet</h2>
+      <p class="an-empty-desc">Add your first expense to start seeing your spending breakdown.</p>
+      <a href="{{ url_for('add_expense') }}" class="an-empty-btn">+ Add Expense</a>
     </div>
-    <p class="cs-tagline">We're crafting something special</p>
+    {% endif %}
 
-    <div class="cs-bottom-line"></div>
   </div>
 </div>
 {% endblock %}
