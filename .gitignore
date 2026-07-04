@@ -13,3 +13,4 @@ __pycache__/
 # Stray / local-only files
 file.txt
 test.md
+mcp.json
