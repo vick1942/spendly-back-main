@@ -15,7 +15,7 @@ Then write and run a Python script using Bash that:
      number suffix (e.g. rahul.sharma91@gmail.com)
    - Password: "password123" hashed with werkzeug's 
      generate_password_hash
-   - created_at: current datetime
+   - created_at: current datetime/mcp
 
 2. Checks if the generated email already exists in the 
    users table. If it does, regenerate until unique.
